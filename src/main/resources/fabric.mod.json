@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "hexautils",
+  "version": "${version}",
+  "name": "Hexa Utils",
+  "description": "Base modular para futuras mecánicas, HUDs, bosses, entidades, ítems y efectos.",
+  "authors": ["matibsc"],
+  "contact": {
+    "homepage": "https://discord.gg/UxEFctF6fb"
+  },
+  "environment": "*",
+  "mixins": ["hexautils.mixins.json", { "config": "hexautils.client.mixins.json", "environment": "client" }],
+  "entrypoints": {
+    "main": ["dev.matibsc.hexautils.HexaUtils"],
+    "client": ["dev.matibsc.hexautils.client.HexaUtilsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": ">=${geckolib_version} <5.0.0",
+    "hexasafio": ">=${hexasafio_version}"
+  }
+}

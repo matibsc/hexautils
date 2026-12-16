@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pressure_plate_down",
+  "textures": {
+    "texture": "hexautils:block/tiki_pressure_plate"
+  }
+}

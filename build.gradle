@@ -1,0 +1,120 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroup 'software.bernie.geckolib'
+        }
+    }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        hexautils {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+def hexasafioClientJar = file(project.hexasafio_client_jar)
+def hexasafioServerJar = file(project.hexasafio_server_jar)
+[hexasafioClientJar, hexasafioServerJar].each { dependencyJar ->
+    if (!dependencyJar.isFile()) {
+        throw new GradleException("Missing local Hexasafio dependency: ${dependencyJar}.")
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "software.bernie.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}"
+    // These are original environment-specific archives with the same mod ID.
+    modRuntimeOnly files(hexasafioServerJar)
+    modClientRuntimeOnly files(hexasafioClientJar)
+}
+
+// The client source set inherits common runtime dependencies. Keep its server variant out,
+// including Loom's remapped filename, so Loader sees exactly one Hexasafio archive per run.
+def hexasafioServerArchivePrefix = hexasafioServerJar.name.substring(0, hexasafioServerJar.name.length() - 4)
+sourceSets.client.runtimeClasspath = sourceSets.client.runtimeClasspath.filter {
+    !it.name.startsWith(hexasafioServerArchivePrefix)
+}
+
+processResources {
+    exclude '**/.gitkeep'
+    inputs.property 'version', project.version
+    inputs.property 'loader_version', project.loader_version
+    inputs.property 'geckolib_version', project.geckolib_version
+    inputs.property 'hexasafio_version', project.hexasafio_version
+    def limboParameters = file('src/main/java/dev/matibsc/hexautils/world/limbo/LimboWorldgenParameters.java')
+    inputs.file limboParameters
+    filesMatching('data/hexautils/dimension_type/limbo.json') {
+        def value = { String name ->
+            def match = limboParameters.text =~ /int ${name} = (-?\d+);/
+            if (!match.find()) throw new GradleException("Missing Limbo height parameter: ${name}")
+            match.group(1)
+        }
+        expand min_world_y: value('MIN_WORLD_Y'), world_height: value('WORLD_HEIGHT')
+    }
+    filesMatching('fabric.mod.json') {
+        expand version: project.version, loader_version: project.loader_version,
+                geckolib_version: project.geckolib_version, hexasafio_version: project.hexasafio_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:deprecation', '-Xlint:unchecked']
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+fabricApi.configureTests {
+    createSourceSet = true
+    modId = 'hexautils-test'
+    enableGameTests = true
+    eula = false
+    clearRunDirectory = false
+}
+
+// Remove only the obsolete bypass previously created by this project. Dedicated tests now
+// require and load the original server mod and its real block registries.
+tasks.named('runGameTest') {
+    doFirst {
+        def overrides = new File(workingDir, 'config/fabric_loader_dependencies.json')
+        if (overrides.isFile()) {
+            def metadata = new groovy.json.JsonSlurper().parse(overrides)
+            def modOverrides = metadata.overrides
+            if (modOverrides instanceof Map && modOverrides.hexautils instanceof Map) {
+                def removedDepends = modOverrides.hexautils['-depends']
+                if (removedDepends instanceof Map && removedDepends.hexasafio == '*') {
+                    removedDepends.remove('hexasafio')
+                    if (removedDepends.isEmpty()) modOverrides.hexautils.remove('-depends')
+                    if (modOverrides.hexautils.isEmpty()) modOverrides.remove('hexautils')
+                    if (modOverrides.isEmpty()) overrides.delete()
+                    else overrides.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(metadata)) + '\n'
+                }
+            }
+        }
+    }
+}

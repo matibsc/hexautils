@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.matibsc.hexautils.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["AreaBlockItemMixin", "AreaBreakingMixin", "AreaEnderPearlMixin", "AreaBucketMixin", "LimboWaterPlayerMixin", "ServerChunkManagerInvoker", "ServerConfigEntryAccessor", "ServerPlayNetworkHandlerResurrectionMixin", "PlayerManagerResurrectionInvoker"],
+  "injectors": { "defaultRequire": 1 }
+}

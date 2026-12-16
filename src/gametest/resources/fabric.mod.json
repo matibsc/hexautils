@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "hexautils-test",
+  "version": "1.0.0",
+  "name": "Hexa Utils integration tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "dev.matibsc.hexautils.test.GuardianTikiGameTests",
+      "dev.matibsc.hexautils.test.TitanCombatGameTests",
+      "dev.matibsc.hexautils.test.TitanControlGameTests",
+      "dev.matibsc.hexautils.test.TitanFireballGameTests",
+      "dev.matibsc.hexautils.test.TitanRollSafetyGameTests",
+      "dev.matibsc.hexautils.test.AreaEffectsGameTests",
+      "dev.matibsc.hexautils.test.LimboFluidGameTests",
+      "dev.matibsc.hexautils.test.LimboWaterExposureGameTests",
+      "dev.matibsc.hexautils.test.DimensionTeleportGameTests",
+      "dev.matibsc.hexautils.test.LimboTerrainGameTests",
+      "dev.matibsc.hexautils.test.LimboWorldgenGameTests",
+      "dev.matibsc.hexautils.test.GrimReaperGameTests",
+      "dev.matibsc.hexautils.test.TikiWarriorGameTests",
+      "dev.matibsc.hexautils.test.LimboArrivalGameTests",
+      "dev.matibsc.hexautils.test.LimboNightmareGameTests",
+      "dev.matibsc.hexautils.test.LimboCommandFeedbackGameTests",
+      "dev.matibsc.hexautils.test.LimboPresentationGameTests",
+      "dev.matibsc.hexautils.test.ResurrectionCampfireGameTests",
+      "dev.matibsc.hexautils.test.ResurrectionGameTests",
+      "dev.matibsc.hexautils.test.ResurrectionPanelGameTests",
+      "dev.matibsc.hexautils.resurrection.FogataDevGameTests"
+    ]
+  },
+  "depends": { "hexautils": "*", "fabric-gametest-api-v1": "*" }
+}

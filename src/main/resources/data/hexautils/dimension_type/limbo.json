@@ -1,0 +1,20 @@
+{
+  "ambient_light": 0.12,
+  "bed_works": false,
+  "coordinate_scale": 1.0,
+  "effects": "hexautils:limbo",
+  "fixed_time": 18000,
+  "has_ceiling": true,
+  "has_raids": false,
+  "has_skylight": false,
+  "height": ${world_height},
+  "infiniburn": "#minecraft:infiniburn_nether",
+  "logical_height": ${world_height},
+  "min_y": ${min_world_y},
+  "monster_spawn_block_light_limit": 0,
+  "monster_spawn_light_level": 0,
+  "natural": false,
+  "piglin_safe": false,
+  "respawn_anchor_works": false,
+  "ultrawarm": false
+}

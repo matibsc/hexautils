@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.matibsc.hexautils.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["EarthquakeCameraMixin", "LimboFogMixin", "SoundManagerAccessor", "SoundSystemAccessor", "SoundSourceAccessor", "ResurrectionLightmapMixin", "ResurrectionWorldColorMixin", "ResurrectionCelestialMixin", "ResurrectionFogColorMixin", "ResurrectionPlayerLightMixin", "ResurrectionPlayerRenderMixin", "ResurrectionInputMixin", "ResurrectionCampfireUseMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

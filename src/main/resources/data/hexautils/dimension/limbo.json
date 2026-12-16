@@ -1,0 +1,7 @@
+{
+  "type": "hexautils:limbo",
+  "generator": {
+    "type": "hexautils:limbo",
+    "biome": "hexautils:limbo"
+  }
+}

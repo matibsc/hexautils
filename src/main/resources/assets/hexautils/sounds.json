@@ -1,0 +1,31 @@
+{
+  "revive_click": { "sounds": [{ "name": "hexautils:revive_click", "preload": true }] },
+  "revive_success": { "sounds": [{ "name": "hexautils:revive_success", "preload": true }] },
+  "revive_open": { "sounds": [{ "name": "hexautils:revive_open", "preload": true }] },
+  "revive_error": { "sounds": [{ "name": "hexautils:revive_error", "preload": true }] },
+  "revive_close": { "sounds": [{ "name": "hexautils:revive_close", "preload": true }] },
+  "titan_fireball_charge": {
+    "sounds": [{ "name": "hexautils:titan_fireball_charge", "preload": true }],
+    "subtitle": "sound.hexautils.titan_fireball_charge"
+  },
+  "titan_fireball_breath": {
+    "sounds": [{ "name": "hexautils:titan_fireball_breath", "preload": true }],
+    "subtitle": "sound.hexautils.titan_fireball_breath"
+  },
+  "titan_impact": {
+    "sounds": [{ "name": "hexautils:titan_impact", "preload": true }],
+    "subtitle": "sound.hexautils.titan_impact"
+  },
+  "area_warning": {
+    "sounds": [{ "name": "hexautils:area_warning", "stream": false, "preload": true }],
+    "subtitle": "sound.hexautils.area_warning"
+  },
+  "earthquake": {
+    "sounds": [{ "name": "hexautils:earthquake", "stream": false, "preload": true }],
+    "subtitle": "sound.hexautils.earthquake"
+  },
+  "limbo_entry": {
+    "sounds": [{ "name": "hexautils:grito_limbo", "stream": false, "preload": true }],
+    "subtitle": "sound.hexautils.limbo_entry"
+  }
+}
